@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import type { Metadata } from "next";
 import { PAPERS } from "@/content/papers";
 import { CardWatercolor } from "@/components/WatercolorArt";
@@ -37,10 +38,17 @@ export default function PapersPage() {
               href={paper.links[0].url}
               target="_blank"
               rel="noreferrer"
-              className="paper-thumb"
+              className="paper-thumb paper-card"
               style={{ transform: `rotate(${paper.tilt})`, display: "block" }}
             >
-              <CardWatercolor kind={paper.art} uid={`pap_${idx}`} />
+              <div className="card-media">
+                <CardWatercolor kind={paper.art} uid={`pap_${idx}`} />
+                {paper.figure && (
+                  <div className="fig">
+                    <img src={paper.figure} alt={paper.figureAlt || paper.title} loading="lazy" />
+                  </div>
+                )}
+              </div>
             </a>
             <div>
               <div className="card-badges">

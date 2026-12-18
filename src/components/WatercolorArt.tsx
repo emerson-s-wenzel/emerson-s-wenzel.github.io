@@ -16,12 +16,22 @@ export function BackgroundWashes() {
             <feDisplacementMap in="SourceGraphic" scale={90} />
             <feGaussianBlur stdDeviation={3} />
           </filter>
+          <filter id="wcAe" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.012" numOctaves={4} seed={7} />
+            <feDisplacementMap in="SourceGraphic" scale={90} />
+            <feGaussianBlur stdDeviation={0.4} />
+          </filter>
         </defs>
         <g filter="url(#wcA)">
-          <ellipse cx="520" cy="360" rx="300" ry="230" fill="#7C93C3" opacity="0.32" />
+          <ellipse cx="520" cy="360" rx="300" ry="230" fill="#7C93C3" opacity="0.36" />
           <ellipse cx="640" cy="300" rx="170" ry="140" fill="#7C93C3" opacity="0.28" />
           <ellipse cx="380" cy="520" rx="150" ry="110" fill="#E2B45E" opacity="0.30" />
           <ellipse cx="700" cy="560" rx="120" ry="90" fill="#D9998B" opacity="0.30" />
+        </g>
+        <g filter="url(#wcAe)" fill="none" strokeWidth={2.5}>
+          <ellipse cx="520" cy="360" rx="300" ry="230" stroke="#7C93C3" opacity="0.75" />
+          <ellipse cx="380" cy="520" rx="150" ry="110" stroke="#B88A2E" opacity="0.4" />
+          <ellipse cx="700" cy="560" rx="120" ry="90" stroke="#B26E62" opacity="0.4" />
         </g>
       </svg>
 
@@ -36,10 +46,18 @@ export function BackgroundWashes() {
             <feDisplacementMap in="SourceGraphic" scale={80} />
             <feGaussianBlur stdDeviation={3} />
           </filter>
+          <filter id="wcBe" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.014" numOctaves={4} seed={21} />
+            <feDisplacementMap in="SourceGraphic" scale={80} />
+            <feGaussianBlur stdDeviation={0.4} />
+          </filter>
         </defs>
         <g filter="url(#wcB)">
           <ellipse cx="330" cy="330" rx="260" ry="200" fill="#9DB79B" opacity="0.30" />
           <ellipse cx="440" cy="420" rx="140" ry="110" fill="#7C93C3" opacity="0.22" />
+        </g>
+        <g filter="url(#wcBe)" fill="none" strokeWidth={2.5}>
+          <ellipse cx="330" cy="330" rx="260" ry="200" stroke="#5F7A5D" opacity="0.4" />
         </g>
       </svg>
 
@@ -54,10 +72,19 @@ export function BackgroundWashes() {
             <feDisplacementMap in="SourceGraphic" scale={80} />
             <feGaussianBlur stdDeviation={3} />
           </filter>
+          <filter id="wcCe" x="-20%" y="-20%" width="140%" height="140%">
+            <feTurbulence type="fractalNoise" baseFrequency="0.013" numOctaves={4} seed={44} />
+            <feDisplacementMap in="SourceGraphic" scale={80} />
+            <feGaussianBlur stdDeviation={0.4} />
+          </filter>
         </defs>
         <g filter="url(#wcC)">
           <ellipse cx="360" cy="300" rx="240" ry="180" fill="#D9998B" opacity="0.26" />
           <ellipse cx="260" cy="380" rx="130" ry="100" fill="#E2B45E" opacity="0.26" />
+        </g>
+        <g filter="url(#wcCe)" fill="none" strokeWidth={2.5}>
+          <ellipse cx="360" cy="300" rx="240" ry="180" stroke="#B26E62" opacity="0.4" />
+          <ellipse cx="260" cy="380" rx="130" ry="100" stroke="#B88A2E" opacity="0.35" />
         </g>
       </svg>
 

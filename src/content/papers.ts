@@ -14,6 +14,8 @@ export interface PaperItem {
   summary: string;
   art: ArtKind;
   tilt: string;
+  figure?: string;
+  figureAlt?: string;
   links: { label: string; url: string }[];
 }
 
@@ -37,10 +39,16 @@ export const PAPERS: PaperItem[] = [
       "Production system powering Conversations in Feed (CIF) on Threads: combines LLM-derived reply quality inventory filters, reply-aware incremental-value signal debiasing, cross-surface sequence modeling, and a Group ID redundancy-suppression mechanism (+7.21% sessions, +7.05% impressions, +5.44% time spent).",
     art: "bubbles",
     tilt: "-0.5deg",
+    figure: "/figures/cikm-conversations.png",
+    figureAlt: "Conversation tree and possible conversation chains from Beyond Posts (CIKM 2026)",
     links: [
       {
-        label: "Preprint PDF",
-        url: "https://drive.google.com/file/d/1WixV264s4dk-1oL-ZiM_Vt505J6gRoUz/view?usp=sharing",
+        label: "PDF (OpenReview)",
+        url: "https://openreview.net/pdf?id=8MdiAOV4Ez",
+      },
+      {
+        label: "OpenReview",
+        url: "https://openreview.net/forum?id=8MdiAOV4Ez",
       },
     ],
   },
@@ -59,6 +67,8 @@ export const PAPERS: PaperItem[] = [
       "Decentralized multi-agent reinforcement learning for swarm foraging with learned implicit communication and curriculum training, scaling coordination without explicit message channels.",
     art: "swarm",
     tilt: "0.5deg",
+    figure: "/figures/formic.jpg",
+    figureAlt: "ForMIC ant swarm foraging cover illustration",
     links: [
       { label: "Paper (IEEE)", url: "https://doi.org/10.1109/lra.2022.3152688" },
       { label: "arXiv", url: "https://arxiv.org/abs/2006.08152" },
@@ -79,6 +89,8 @@ export const PAPERS: PaperItem[] = [
       "Distributed lifelong multi-agent pathfinding combining reinforcement and imitation learning with learned convention formation, scaling to up to 2,048 agents in structured environments.",
     art: "grid",
     tilt: "-0.4deg",
+    figure: "/figures/primal2.png",
+    figureAlt: "PRIMAL2 structured multi-agent lifelong pathfinding grid environment",
     links: [
       { label: "Paper (IEEE)", url: "https://doi.org/10.1109/lra.2021.3062803" },
       { label: "arXiv", url: "https://arxiv.org/abs/2010.08184" },

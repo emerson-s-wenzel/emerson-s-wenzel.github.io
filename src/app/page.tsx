@@ -1,3 +1,4 @@
+/* eslint-disable @next/next/no-img-element */
 import Link from "next/link";
 import { getAllPosts } from "@/lib/posts";
 import { PAPERS } from "@/content/papers";
@@ -16,6 +17,8 @@ interface UnifiedCard {
   href: string;
   external: boolean;
   art: ArtKind;
+  figure?: string;
+  figureAlt?: string;
   tilt: string;
   sortDate: string;
 }
@@ -33,6 +36,8 @@ export default function HomePage() {
     href: p.links[0].url,
     external: true,
     art: p.art,
+    figure: p.figure,
+    figureAlt: p.figureAlt,
     tilt: p.tilt,
     sortDate: p.year === "2026" ? "2026-12-31" : `${p.year}-06-01`,
   }));
@@ -121,9 +126,17 @@ export default function HomePage() {
 
         <div className="card-grid">
           {allCards.map((card, idx) => {
+            const cardClass = card.kind === "paper" ? "wc-card paper-card" : "wc-card";
             const inner = (
               <>
-                <CardWatercolor kind={card.art} uid={`home_${idx}`} />
+                <div className="card-media">
+                  <CardWatercolor kind={card.art} uid={`home_${idx}`} />
+                  {card.figure && (
+                    <div className="fig">
+                      <img src={card.figure} alt={card.figureAlt || card.title} loading="lazy" />
+                    </div>
+                  )}
+                </div>
                 <div className="card-content">
                   <div className="card-badges">
                     <span className={card.kind === "paper" ? "pill-paper" : "pill-blog"}>
@@ -145,7 +158,7 @@ export default function HomePage() {
                   href={card.href}
                   target="_blank"
                   rel="noreferrer"
-                  className="wc-card"
+                  className={cardClass}
                   style={{ transform: `rotate(${card.tilt})` }}
                 >
                   {inner}
@@ -158,7 +171,7 @@ export default function HomePage() {
                 key={card.title}
                 id={card.id}
                 href={card.href}
-                className="wc-card"
+                className={cardClass}
                 style={{ transform: `rotate(${card.tilt})` }}
               >
                 {inner}
