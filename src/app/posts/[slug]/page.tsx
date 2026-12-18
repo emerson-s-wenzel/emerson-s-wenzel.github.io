@@ -36,16 +36,17 @@ export default async function PostDetailPage({
   const older = idx >= 0 && idx < allPosts.length - 1 ? allPosts[idx + 1] : null;
 
   return (
-    <article>
+    <article className="article-wrap">
       <header className="article-header">
-        <div className="post-meta" style={{ marginBottom: 10 }}>
-          <span>{formatDate(post.date)}</span>
-          <span>·</span>
-          <span>{post.readingMinutes} min read</span>
+        <div className="card-badges">
+          <span className="pill-blog">Blog post</span>
+          <span className="card-meta">
+            {formatDate(post.date)} · {post.readingMinutes} min read
+          </span>
         </div>
         <h1>{post.title}</h1>
         {post.summary && (
-          <p style={{ color: "var(--text-secondary)", fontSize: 17, marginBottom: 14 }}>
+          <p style={{ color: "var(--text-muted)", fontSize: 19, marginBottom: 14 }}>
             {post.summary}
           </p>
         )}
@@ -81,7 +82,7 @@ export default async function PostDetailPage({
             {older && (
               <Link href={`/posts/${older.slug}/`}>
                 <div className="dir">← Older</div>
-                <div style={{ fontWeight: 600, fontSize: 14.5 }}>{older.title}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 22 }}>{older.title}</div>
               </Link>
             )}
           </div>
@@ -89,7 +90,7 @@ export default async function PostDetailPage({
             {newer && (
               <Link href={`/posts/${newer.slug}/`} style={{ textAlign: "right" }}>
                 <div className="dir">Newer →</div>
-                <div style={{ fontWeight: 600, fontSize: 14.5 }}>{newer.title}</div>
+                <div style={{ fontFamily: "var(--font-display)", fontSize: 22 }}>{newer.title}</div>
               </Link>
             )}
           </div>

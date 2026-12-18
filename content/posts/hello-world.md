@@ -6,6 +6,7 @@ tags:
   - post-training
   - sft
   - rl
+art: "bars"
 ---
 
 Welcome to my blog! To verify that everything works cleanly for ML technical writing, this starter post tests **LaTeX math**, **syntax-highlighted code**, **tables**, and **automatic section anchors**.

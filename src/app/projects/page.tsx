@@ -8,37 +8,43 @@ export const metadata: Metadata = {
 
 export default function ProjectsPage() {
   return (
-    <div>
-      <section className="hero" style={{ marginBottom: 28 }}>
+    <div style={{ paddingBottom: 96 }}>
+      <section className="page-intro">
         <h1>Projects</h1>
         <p>Selected machine learning experiments, post-training studies, and research tools.</p>
       </section>
 
-      <div className="project-grid">
+      <div className="post-list">
         {PROJECTS.map((proj) => (
-          <div key={proj.name} className="project-card">
-            <div className="project-top">
-              <h2>{proj.name}</h2>
-              <span className="project-year">{proj.year}</span>
+          <article key={proj.name} className="post-item">
+            <div className="post-meta">
+              <span>{proj.year}</span>
             </div>
-            <p>{proj.description}</p>
-            <div className="tag-row">
+            <h2 className="post-title">{proj.name}</h2>
+            <p className="post-summary">{proj.description}</p>
+            <div className="tag-row" style={{ marginBottom: proj.links?.length ? 12 : 0 }}>
               {proj.tags.map((t) => (
                 <span key={t} className="tag">
-                  {t}
+                  #{t}
                 </span>
               ))}
             </div>
             {proj.links && proj.links.length > 0 && (
-              <div className="project-links">
+              <div className="paper-links">
                 {proj.links.map((lnk) => (
-                  <a key={lnk.url} href={lnk.url} target="_blank" rel="noreferrer">
+                  <a
+                    key={lnk.url}
+                    href={lnk.url}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="paper-pill"
+                  >
                     {lnk.label} ↗
                   </a>
                 ))}
               </div>
             )}
-          </div>
+          </article>
         ))}
       </div>
     </div>

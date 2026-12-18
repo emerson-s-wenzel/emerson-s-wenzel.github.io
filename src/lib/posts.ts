@@ -25,6 +25,7 @@ export interface PostMeta {
   summary: string;
   tags: string[];
   readingMinutes: number;
+  art?: "bubbles" | "bars" | "strokes" | "swarm" | "grid" | "bleed" | "map";
   draft?: boolean;
 }
 
@@ -115,6 +116,7 @@ export function getAllPosts(): PostMeta[] {
       summary: String(data.summary || ""),
       tags: Array.isArray(data.tags) ? data.tags.map(String) : [],
       readingMinutes: estimateReadingMinutes(content),
+      art: data.art ? String(data.art) as PostMeta["art"] : undefined,
       draft: Boolean(data.draft),
     });
   }

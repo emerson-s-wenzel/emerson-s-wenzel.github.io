@@ -14,8 +14,8 @@ export default async function AboutPage() {
   const html = await renderMarkdown(raw);
 
   return (
-    <div>
-      <section className="hero" style={{ marginBottom: 28 }}>
+    <div style={{ paddingBottom: 96, maxWidth: 720 }}>
+      <section className="page-intro">
         <h1>About</h1>
       </section>
       <div className="prose" dangerouslySetInnerHTML={{ __html: html }} />
