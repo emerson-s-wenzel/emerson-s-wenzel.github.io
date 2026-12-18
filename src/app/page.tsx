@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { formatDate, getAllPosts } from "@/lib/posts";
 import { PROJECTS } from "@/content/projects";
+import { PAPERS } from "@/content/papers";
 
 export default function HomePage() {
   const posts = getAllPosts();
@@ -15,6 +16,7 @@ export default function HomePage() {
         </p>
         <div className="hero-links">
           <Link href="/posts/">All Posts →</Link>
+          <Link href="/papers/">Papers →</Link>
           <Link href="/projects/">Projects →</Link>
           <a href="https://github.com/emerson-s-wenzel" target="_blank" rel="noreferrer">
             GitHub ↗
@@ -52,6 +54,48 @@ export default function HomePage() {
                   ))}
                 </div>
               )}
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section style={{ marginBottom: 48 }}>
+        <div className="section-heading">
+          <span>Publications</span>
+          <Link href="/papers/" style={{ fontSize: 13, textTransform: "none", letterSpacing: 0 }}>
+            All papers ({PAPERS.length})
+          </Link>
+        </div>
+        <div className="paper-feed">
+          {PAPERS.map((paper) => (
+            <article key={paper.title} className="paper-row paper-row-compact">
+              <div className="paper-kicker">
+                <span className="paper-cat">{paper.category}</span>
+                <span className="paper-dot">·</span>
+                <span>{paper.date}</span>
+                <span className="paper-dot">·</span>
+                <span className="paper-venue">{paper.venue}</span>
+              </div>
+              <h2 className="paper-title">
+                <a href={paper.links[0].url} target="_blank" rel="noreferrer">
+                  {paper.title}
+                </a>
+              </h2>
+              <div className="paper-authors">
+                {paper.authors.map((name, idx) => (
+                  <span key={name}>
+                    {idx > 0 && ", "}
+                    {name === "Emerson Wenzel" ? <strong className="author-self">{name}</strong> : name}
+                  </span>
+                ))}
+              </div>
+              <div className="paper-links">
+                {paper.links.map((lnk) => (
+                  <a key={lnk.url} href={lnk.url} target="_blank" rel="noreferrer" className="paper-pill">
+                    {lnk.label} ↗
+                  </a>
+                ))}
+              </div>
             </article>
           ))}
         </div>
